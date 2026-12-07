@@ -48,10 +48,13 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
         seconds = time.perf_counter() - start
         route = self.path if self.path in ROUTES else "unmatched"
-        REQUEST.labels("GET", route, str(code)).inc()
+        REQUESTS.labels("GET", route, str(code)).inc()
         DURATION.labels("GET", route).observe(seconds)
         print(json.dumps({"level": "info", "msg": "request", "method": "GET", "route": route,
                           "status": code, "duration_s": round(seconds, 4)}), flush=True)
+
+        REQUESTS.labels("GET", route, str(code)).inc()
+        DURATION.labels("GET", route).observe(seconds)
 
     def log_message(self, *args):
         pass                       # the JSON line above replaces the default access log
