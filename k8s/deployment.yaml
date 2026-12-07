@@ -47,7 +47,7 @@ spec:
                   name: app-secret
                   key: API_KEY
           readinessProbe:
-            tcpSocket:
+            httpGet:
               port: http
             periodSeconds: 5
             failureThreshold: 3
