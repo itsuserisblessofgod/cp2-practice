@@ -47,7 +47,14 @@ live adds the last 10. The exact rules are in `checkpoint/mark_cp2.py`.
 
 ## Rollback
 
-If a deploy goes wrong, roll it back by reverting the bad commit in Git so Argo CD syncs the previous state:
+If a deployment causes problems, roll back through Git:
 
-    git revert <commit-sha>
-    git push
+```bash
+git log --oneline
+git revert &lt;commit-hash&gt;
+git push
+```
+
+GitOps rollback must be performed through a new commit that
+reverts the faulty changes. Argo CD will detect the new commit
+and automatically synchronize the cluster.
